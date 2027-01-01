@@ -9,7 +9,6 @@ use App\Models\Reservation;
 use App\Models\Specialist;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /** Semua aturan reservasi: hari praktik, cuti, slot terisi, kuota, dan nomor antrean. */
@@ -71,7 +70,7 @@ class BookingService
     {
         $doctor = Doctor::active()->with('schedules', 'leaves')->findOrFail($data['doctor_id']);
 
-        return DB::transaction(function () use ($patient, $doctor, $data, $createdBy) {
+        return Reservation::resolveConnection()->transaction(function () use ($patient, $doctor, $data, $createdBy) {
             // Harus jadi perintah pertama: MySQL memakai data lama bila ada pembacaan lain sebelum kunci didapat.
             $specialist = Specialist::lockForUpdate()->findOrFail($doctor->specialist_id);
 
@@ -116,7 +115,7 @@ class BookingService
     {
         $doctor = $reservation->schedule->doctor->load('schedules', 'leaves');
 
-        return DB::transaction(function () use ($reservation, $doctor, $date, $time) {
+        return Reservation::resolveConnection()->transaction(function () use ($reservation, $doctor, $date, $time) {
             $specialist = Specialist::lockForUpdate()->findOrFail($doctor->specialist_id);
             $slot = $this->slots($doctor, $date)->firstWhere('time', $time);
             if (! $slot || ! $slot['available'] || ! $reservation->fresh()->canBeCancelled()) {

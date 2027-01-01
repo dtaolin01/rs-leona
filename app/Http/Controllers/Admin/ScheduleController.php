@@ -33,7 +33,7 @@ class ScheduleController extends CrudController
     protected function fields(?Model $record): array
     {
         return [
-            'doctor_id' => $this->field('Dokter', 'select', ['required', 'exists:doctors,id'], ['options' => Doctor::orderBy('name')->pluck('name', 'id')->all()]),
+            'doctor_id' => $this->field('Dokter', 'select', ['required', 'exists:'.Doctor::class.',id'], ['options' => Doctor::orderBy('name')->pluck('name', 'id')->all()]),
             'day' => $this->field('Hari praktik', 'select', ['required', 'in:'.implode(',', DoctorSchedule::DAYS)], ['options' => array_combine(DoctorSchedule::DAYS, array_map('ucfirst', DoctorSchedule::DAYS))]),
             'start_time' => $this->field('Jam mulai', 'time', ['required', 'date_format:H:i']),
             'end_time' => $this->field('Jam selesai', 'time', ['required', 'date_format:H:i', 'after:start_time']),

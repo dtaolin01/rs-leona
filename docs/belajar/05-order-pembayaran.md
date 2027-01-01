@@ -57,7 +57,7 @@ IGD dan poli tidak punya harga yang dipublikasi, jadi tidak bisa diorder.
 ```php
 public function create(Patient $patient, Service $service, array $data): Order
 {
-    return DB::transaction(function () use ($patient, $service, $data) {
+    return Order::resolveConnection()->transaction(function () use ($patient, $service, $data) {
         do {
             $code = 'ORD-'.now()->format('ymd').'-'.Str::upper(Str::random(4));
         } while (Order::where('order_code', $code)->exists());

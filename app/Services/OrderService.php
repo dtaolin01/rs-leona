@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\Order;
 use App\Models\Patient;
 use App\Models\Service;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class OrderService
@@ -13,7 +12,7 @@ class OrderService
     /** Membuat order beserta catatan pembayarannya (belum bayar, dilunasi di kasir). */
     public function create(Patient $patient, Service $service, array $data): Order
     {
-        return DB::transaction(function () use ($patient, $service, $data) {
+        return Order::resolveConnection()->transaction(function () use ($patient, $service, $data) {
             do {
                 $code = 'ORD-'.now()->format('ymd').'-'.Str::upper(Str::random(4));
             } while (Order::where('order_code', $code)->exists());

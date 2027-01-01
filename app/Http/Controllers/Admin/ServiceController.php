@@ -33,7 +33,7 @@ class ServiceController extends CrudController
         return [
             'name' => $this->field('Nama layanan', 'text', ['required', 'max:150']),
             'category' => $this->field('Kelompok', 'select', ['required', 'in:'.implode(',', array_keys(Service::CATEGORIES))], ['options' => Service::CATEGORIES, 'help' => 'Hanya Penunjang medis dan Medical check-up berharga yang bisa diorder.']),
-            'specialist_id' => $this->field('Spesialis terkait', 'select', ['nullable', 'exists:specialists,id'], ['options' => Specialist::orderBy('name')->pluck('name', 'id')->all()]),
+            'specialist_id' => $this->field('Spesialis terkait', 'select', ['nullable', 'exists:'.Specialist::class.',id'], ['options' => Specialist::orderBy('name')->pluck('name', 'id')->all()]),
             'description' => $this->field('Penjelasan', 'textarea', ['required', 'max:3000']),
             'price' => $this->field('Harga mulai (Rp)', 'number', ['nullable', 'numeric', 'between:0,999999999'], ['help' => 'Kosongkan bila harga tidak dipublikasi.']),
             'image' => $this->imageField('Gambar'),

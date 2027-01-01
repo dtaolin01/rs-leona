@@ -32,7 +32,7 @@ class DoctorController extends CrudController
     {
         return [
             'name' => $this->field('Nama lengkap dengan gelar', 'text', ['required', 'max:150']),
-            'specialist_id' => $this->field('Spesialis', 'select', ['required', 'exists:specialists,id'], ['options' => Specialist::orderBy('name')->pluck('name', 'id')->all()]),
+            'specialist_id' => $this->field('Spesialis', 'select', ['required', 'exists:'.Specialist::class.',id'], ['options' => Specialist::orderBy('name')->pluck('name', 'id')->all()]),
             'sip_number' => $this->field('Nomor SIP', 'text', ['required', 'max:50']),
             'gender' => $this->field('Jenis kelamin', 'select', ['nullable', 'in:L,P'], ['options' => ['L' => 'Laki-laki', 'P' => 'Perempuan']]),
             'photo' => $this->imageField('Foto'),

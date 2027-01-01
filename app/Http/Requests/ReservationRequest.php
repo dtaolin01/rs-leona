@@ -2,6 +2,9 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Patient;
+use App\Models\Doctor;
+use App\Models\FamilyMember;
 use App\Models\InsurancePartner;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -32,14 +35,14 @@ class ReservationRequest extends FormRequest
         $types = $this->input('guarantor') === 'bpjs' ? ['bpjs'] : ['asuransi_swasta', 'perusahaan'];
 
         return [
-            'patient_id' => [Rule::requiredIf($forAdmin), 'nullable', 'exists:patients,id'],
-            'doctor_id' => ['required', Rule::exists('doctors', 'id')->where('is_active', true)],
+            'patient_id' => [Rule::requiredIf($forAdmin), 'nullable', 'exists:'.Patient::class.',id'],
+            'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')->where('is_active', true)],
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', 'before:'.today()->addDays(config('leona.booking_days'))->toDateString()],
             'time' => ['required', 'date_format:H:i'],
-            'family_member_id' => ['nullable', Rule::exists('family_members', 'id')->where('patient_id', $patientId)],
+            'family_member_id' => ['nullable', Rule::exists(FamilyMember::class, 'id')->where('patient_id', $patientId)],
             'complaint' => ['nullable', 'string', 'max:500'],
             'guarantor' => ['required', 'in:umum,bpjs,asuransi'],
-            'insurance_partner_id' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') !== 'umum', Rule::exists('insurance_partners', 'id')->where('is_active', true)->whereIn('type', $types))],
+            'insurance_partner_id' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') !== 'umum', Rule::exists(InsurancePartner::class, 'id')->where('is_active', true)->whereIn('type', $types))],
             'policy_number' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') === 'bpjs', 'digits:13', 'alpha_num|max:30')],
         ];
     }

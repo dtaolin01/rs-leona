@@ -57,16 +57,16 @@ public static function rules(?int $ignoreId = null): array
 {
     return [
         'full_name' => ['required', 'string', 'min:3', 'max:150'],
-        'phone' => ['required', 'digits_between:9,15', 'starts_with:0', "unique:patients,phone,{$ignoreId}"],
+        'phone' => ['required', 'digits_between:9,15', 'starts_with:0', "unique:".Patient::class.",phone,{$ignoreId}"],
         'address' => ['required', 'string', 'min:5', 'max:500'],
-        'nik' => ['required', 'digits:16', "unique:patients,nik,{$ignoreId}", 'unique:family_members,nik'],
+        'nik' => ['required', 'digits:16', "unique:".Patient::class.",nik,{$ignoreId}", 'unique:'.FamilyMember::class.',nik'],
     ];
 }
 ```
 
 - `digits:16`: harus tepat 16 angka.
-- `unique:patients,nik,{$ignoreId}`: belum dipakai pasien lain. `$ignoreId` membuat pasien bisa menyimpan profilnya sendiri tanpa dianggap dobel.
-- `unique:family_members,nik`: NIK juga tidak boleh sama dengan anggota keluarga siapa pun.
+- `"unique:".Patient::class.",nik,{$ignoreId}"`: belum dipakai pasien lain. `$ignoreId` membuat pasien bisa menyimpan profilnya sendiri tanpa dianggap dobel.
+- `'unique:'.FamilyMember::class.',nik'`: NIK juga tidak boleh sama dengan anggota keluarga siapa pun.
 
 **Membuat kode.**
 

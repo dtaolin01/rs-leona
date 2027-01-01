@@ -52,7 +52,7 @@ class LeaveController extends CrudController
     protected function fields(?Model $record): array
     {
         return [
-            'doctor_id' => $this->field('Dokter', 'select', ['required', 'exists:doctors,id'], ['options' => Doctor::orderBy('name')->pluck('name', 'id')->all()]),
+            'doctor_id' => $this->field('Dokter', 'select', ['required', 'exists:'.Doctor::class.',id'], ['options' => Doctor::orderBy('name')->pluck('name', 'id')->all()]),
             'start_date' => $this->field('Mulai cuti', 'date', ['required', 'date']),
             'end_date' => $this->field('Selesai cuti', 'date', ['required', 'date', 'after_or_equal:start_date']),
             'reason' => $this->field('Alasan', 'text', ['nullable', 'max:255'], ['help' => 'Slot di tanggal cuti otomatis tidak bisa dipilih. Janji temu yang sudah ada perlu dibatalkan manual.']),

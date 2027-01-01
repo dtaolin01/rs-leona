@@ -68,7 +68,7 @@ public function book(Patient $patient, array $data, string $createdBy = 'pasien'
 {
     $doctor = Doctor::active()->with('schedules', 'leaves')->findOrFail($data['doctor_id']);
 
-    return DB::transaction(function () use ($patient, $doctor, $data, $createdBy) {
+    return Reservation::resolveConnection()->transaction(function () use ($patient, $doctor, $data, $createdBy) {
         // Harus jadi perintah pertama: MySQL memakai data lama bila ada pembacaan lain sebelum kunci didapat.
         $specialist = Specialist::lockForUpdate()->findOrFail($doctor->specialist_id);
 
@@ -111,7 +111,7 @@ public function book(Patient $patient, array $data, string $createdBy = 'pasien'
 
 Dijelaskan per bagian:
 
-1. **`DB::transaction`**: semua langkah berhasil bersama atau batal bersama.
+1. **`Reservation::resolveConnection()->transaction(...)`**: memakai koneksi database milik model. Semua langkah berhasil bersama atau batal bersama.
 2. **`lockForUpdate()`**: mengunci baris spesialis. Bila dua pasien menekan Konfirmasi pada saat yang sama, yang kedua **menunggu** sampai yang pertama selesai.
 3. **Slot dicek ulang**: pasien kedua sekarang melihat slotnya sudah terisi dan ditolak dengan pesan yang jelas.
 4. **Cek dobel**: orang yang sama tidak bisa punya dua janji dengan dokter yang sama di hari yang sama.
@@ -149,14 +149,14 @@ public function rules(): array
     $types = $this->input('guarantor') === 'bpjs' ? ['bpjs'] : ['asuransi_swasta', 'perusahaan'];
 
     return [
-        'patient_id' => [Rule::requiredIf($forAdmin), 'nullable', 'exists:patients,id'],
-        'doctor_id' => ['required', Rule::exists('doctors', 'id')->where('is_active', true)],
+        'patient_id' => [Rule::requiredIf($forAdmin), 'nullable', 'exists:'.Patient::class.',id'],
+        'doctor_id' => ['required', Rule::exists(Doctor::class, 'id')->where('is_active', true)],
         'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today', 'before:'.today()->addDays(config('leona.booking_days'))->toDateString()],
         'time' => ['required', 'date_format:H:i'],
-        'family_member_id' => ['nullable', Rule::exists('family_members', 'id')->where('patient_id', $patientId)],
+        'family_member_id' => ['nullable', Rule::exists(FamilyMember::class, 'id')->where('patient_id', $patientId)],
         'complaint' => ['nullable', 'string', 'max:500'],
         'guarantor' => ['required', 'in:umum,bpjs,asuransi'],
-        'insurance_partner_id' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') !== 'umum', Rule::exists('insurance_partners', 'id')->where('is_active', true)->whereIn('type', $types))],
+        'insurance_partner_id' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') !== 'umum', Rule::exists(InsurancePartner::class, 'id')->where('is_active', true)->whereIn('type', $types))],
         'policy_number' => ['required_if:guarantor,bpjs,asuransi', 'nullable', Rule::when($this->input('guarantor') === 'bpjs', 'digits:13', 'alpha_num|max:30')],
     ];
 }

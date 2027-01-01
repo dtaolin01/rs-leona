@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Patient;
 
+use App\Models\Patient;
 use App\Http\Controllers\Controller;
 use App\Models\FamilyMember;
 use Illuminate\Http\Request;
@@ -52,7 +53,7 @@ class FamilyController extends Controller
     {
         return $request->validate([
             'full_name' => ['required', 'string', 'min:3', 'max:150'],
-            'nik' => ['required', 'digits:16', "unique:family_members,nik,{$ignoreId}", 'unique:patients,nik'],
+            'nik' => ['required', 'digits:16', "unique:".FamilyMember::class.",nik,{$ignoreId}", 'unique:'.Patient::class.',nik'],
             'relationship' => ['required', 'in:'.implode(',', array_keys(FamilyMember::RELATIONSHIPS))],
             'birth_date' => ['required', 'date', 'before_or_equal:today'],
             'gender' => ['required', 'in:L,P'],

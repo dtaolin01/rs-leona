@@ -108,6 +108,20 @@ while ([, $name, $specialist, $day, $start, $end, $photo] = fgetcsv($file, escap
 
 `firstOrCreate` penting: satu dokter muncul di banyak baris (satu baris per hari), tetapi hanya dibuat sekali.
 
+## Semua data lewat Eloquent
+
+Kode aplikasi tidak memakai `DB::table()`, `DB::select()`, atau SQL mentah. Semua lewat model:
+
+| Kebutuhan | Cara di proyek ini |
+| --- | --- |
+| Mengambil data | `Doctor::where('is_active', true)->get()` |
+| Mengambil data berelasi | `$patient->reservations()->latest()->get()` |
+| Menyimpan dan mengubah | `Reservation::create([...])`, `$order->update([...])` |
+| Beberapa langkah sekaligus | `Reservation::resolveConnection()->transaction(...)` |
+| Validasi data ada atau unik | `'exists:'.Doctor::class.',id'` |
+
+Di balik layar Eloquent tetap mengirim SQL ke MySQL. Bedanya, kita menulisnya dalam bentuk model dan relasi, dan nilainya otomatis dipisahkan dari perintah sehingga aman dari SQL injection.
+
 ## Eager loading dan masalah N+1
 
 ```php

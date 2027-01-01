@@ -56,7 +56,7 @@ class TestimonialController extends Controller
     {
         return $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
-            'doctor_id' => ['nullable', 'exists:doctors,id'],
+            'doctor_id' => ['nullable', 'exists:'.Doctor::class.',id'],
             'content' => ['required', 'string', 'min:10', 'max:1000'],
         ]);
     }

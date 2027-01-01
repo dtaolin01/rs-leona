@@ -28,7 +28,7 @@ class AdminAccountController extends CrudController
     {
         return [
             'name' => $this->field('Nama', 'text', ['required', 'max:150']),
-            'email' => $this->field('Email', 'email', ['required', 'email', 'max:150', 'unique:admins,email,'.$record?->id]),
+            'email' => $this->field('Email', 'email', ['required', 'email', 'max:150', 'unique:'.Admin::class.',email,'.$record?->id]),
             'password' => $this->field('Password', 'password', [$record ? 'nullable' : 'required', 'string', 'min:8', 'max:72'], [
                 'help' => $record ? 'Kosongkan bila tidak ingin mengganti password.' : 'Minimal 8 karakter.',
             ]),
