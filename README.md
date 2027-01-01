@@ -2,6 +2,8 @@
 
 Proyek ALP Web Development, Universitas Ciputra. Laravel 12, Blade, MySQL. CSS dan JavaScript ditulis langsung (tanpa npm).
 
+> **Ingin memahami kodenya?** Baca [Panduan belajar per fitur](docs/belajar/README.md): 15 bab dengan alur, penjelasan kode, latihan, dan pertanyaan presentasi.
+
 ## Menjalankan di laptop
 
 Butuh PHP 8.2 ke atas, Composer, dan MySQL (XAMPP sudah cukup).
