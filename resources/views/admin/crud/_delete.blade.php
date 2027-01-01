@@ -1,0 +1,1 @@
+<form method="post" action="{{ route("admin.$route.destroy", $id) }}" data-confirm="Hapus data ini? Tindakan ini tidak bisa dibatalkan.">@csrf @method('delete')<button class="{{ ($link ?? false) ? 'linkbtn small' : 'btn danger sm' }}">Hapus</button></form>

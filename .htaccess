@@ -1,0 +1,10 @@
+# Dipakai bila seluruh repo diletakkan di folder subdomain (mis. public_html Hostinger).
+# Semua permintaan diteruskan ke folder public, jadi .env dan kode tidak bisa dibuka dari browser.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
