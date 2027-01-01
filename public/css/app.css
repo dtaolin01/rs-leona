@@ -421,11 +421,11 @@ details p { padding-bottom: 18px; max-width: 68ch; }
 /* Jadwal mingguan */
 .timetable td, .timetable th { text-align: left; vertical-align: top; }
 .timetable td { white-space: nowrap; font-size: .88rem; }
-.timetable .poli-row th { background: var(--mist); color: var(--navy); font-size: 1rem; }
+.timetable .poli-row th { text-align: left; background: var(--mist); color: var(--navy); font-size: 1rem; }
 .timetable tbody th { font-weight: 600; min-width: 210px; padding: 12px; border-bottom: 1px solid var(--line); }
 .timetable .today { background: var(--amber-soft); }
 .when span { display: block; }
 .doc a:has(.initials), .portrait .initials { text-decoration: none; }
 .page-head > .btn { justify-self: start; }
-.timetable tbody th[scope] { position: sticky; left: 0; background: #fff; }
-@media (max-width: 620px) { .timetable tbody th[scope] { min-width: 150px; font-size: .88rem; } }
+.timetable tbody th[scope] { white-space: normal; position: sticky; left: 0; background: #fff; }
+@media (max-width: 620px) { .timetable tbody th[scope] { min-width: 140px; width: 140px; font-size: .86rem; } }
