@@ -20,8 +20,9 @@ use Illuminate\Support\Str;
 
 /**
  * Data ASLI: nama, alamat, telepon, jenis layanan, dan jumlah tempat tidur per kelas
- * (profil RS Umum Leona Kupang di sirs.kemkes.go.id, dilihat 31 Desember 2026).
- * Data CONTOH: nama dan jadwal dokter, harga, tempat tidur kosong, jam besuk, rekanan, pasien, testimoni.
+ * (profil RS Umum Leona Kupang di sirs.kemkes.go.id, dilihat 31 Desember 2026), nomor IGD dan WhatsApp
+ * (Instagram @leonahospital.kupang, dilihat 1 Januari 2027), serta poli, dokter, foto, dan jam praktik dari RS.
+ * Data CONTOH: harga, tempat tidur kosong, jam besuk, rekanan, pasien, testimoni.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -47,9 +48,9 @@ class DatabaseSeeder extends Seeder
             'hospital_name' => 'RS Leona Kupang',
             'tagline' => 'Cari dokter, buat janji temu, pesan layanan, atau tanya asisten AI kami kapan saja.',
             'address' => 'Jl. Soverdi No. 20, Oebufu, Kec. Oebobo, Kota Kupang, Nusa Tenggara Timur 85228',
-            'igd_phone' => '0811-3818-622',
+            'igd_phone' => '0813-7006-3847',
             'call_center' => '(0380) 840212',
-            'whatsapp' => '0811-3818-622',
+            'whatsapp' => '0811-3828-622',
             'email' => 'rsuleona@gmail.com',
             'visiting_noon' => '11.00–13.00',
             'visiting_evening' => '17.00–19.00',
@@ -61,76 +62,50 @@ class DatabaseSeeder extends Seeder
         }
     }
 
+    /** Poli dan jadwal dari "Jadwal Dokter RSU Leona Kupang" (database/data/jadwal-dokter.csv). */
     private function doctors(): void
     {
-        $specialists = [
-            // nama, gelar, ikon, penjelasan, [[dokter, L/P, [[hari], mulai, selesai]]]
-            ['Anak', 'Sp.A', 'baby', 'Kesehatan bayi, anak, dan remaja: tumbuh kembang, imunisasi, demam, batuk, dan alergi.', [
-                ['dr. Ayu Lestari, Sp.A', 'P', [['senin', 'rabu'], '08:00', '12:00']],
-                ['dr. Bima Pratama, Sp.A', 'L', [['selasa', 'kamis', 'sabtu'], '16:00', '20:00']],
-            ]],
-            ['Penyakit Dalam', 'Sp.PD', 'stethoscope', 'Penyakit organ dalam pada orang dewasa, seperti diabetes, hipertensi, dan gangguan lambung.', [
-                ['dr. Citra Wulandari, Sp.PD', 'P', [['selasa', 'kamis'], '09:00', '13:00']],
-                ['dr. Dimas Saputra, Sp.PD', 'L', [['senin', 'jumat'], '15:00', '19:00']],
-            ]],
-            ['Jantung', 'Sp.JP', 'heart-pulse', 'Pemeriksaan jantung dan pembuluh darah, termasuk EKG dan pemantauan tekanan darah.', [
-                ['dr. Eko Nugroho, Sp.JP', 'L', [['senin', 'jumat'], '16:00', '20:00']],
-            ]],
-            ['Kandungan', 'Sp.OG', 'venus', 'Kehamilan, persalinan, KB, dan kesehatan reproduksi perempuan.', [
-                ['dr. Fitri Handayani, Sp.OG', 'P', [['rabu', 'sabtu'], '10:00', '14:00']],
-                ['dr. Gita Permata, Sp.OG', 'P', [['senin', 'kamis'], '16:00', '20:00']],
-            ]],
-            ['Bedah', 'Sp.B', 'bandage', 'Konsultasi dan tindakan bedah umum, seperti hernia, usus buntu, dan benjolan.', [
-                ['dr. Hendra Wijaya, Sp.B', 'L', [['selasa', 'jumat'], '10:00', '13:00']],
-            ]],
-            ['Saraf', 'Sp.N', 'brain', 'Gangguan saraf: sakit kepala berulang, vertigo, kesemutan, dan pemulihan setelah stroke.', [
-                ['dr. Indah Maharani, Sp.N', 'P', [['rabu', 'jumat'], '13:00', '16:00']],
-            ]],
-            ['Ortopedi', 'Sp.OT', 'bone', 'Tulang, sendi, dan otot: patah tulang, nyeri lutut, dan cedera olahraga.', [
-                ['dr. Joko Santoso, Sp.OT', 'L', [['senin', 'kamis'], '09:00', '12:00']],
-            ]],
-            ['Gigi', 'drg.', 'smile', 'Perawatan gigi dan mulut: tambal, cabut, pembersihan karang, dan perawatan gigi anak.', [
-                ['drg. Karina Dewi', 'P', [['selasa', 'rabu', 'sabtu'], '09:00', '14:00']],
-            ]],
-            ['Mata', 'Sp.M', 'eye', 'Pemeriksaan penglihatan, katarak, dan keluhan mata lainnya.', [
-                ['dr. Lukman Hakim, Sp.M', 'L', [['kamis', 'sabtu'], '08:00', '11:00']],
-            ]],
-            ['Kulit', 'Sp.KK', 'hand', 'Kesehatan kulit dan kelamin: jerawat, eksim, infeksi, dan alergi kulit.', [
-                ['dr. Maya Anggraini, Sp.KK', 'P', [['senin', 'rabu', 'jumat'], '13:00', '17:00']],
-            ]],
-            ['Paru', 'Sp.P', 'wind', 'Kesehatan paru dan pernapasan: asma, TBC, bronkitis, dan batuk lama.', [
-                ['dr. Nanda Prasetyo, Sp.P', 'L', [['selasa', 'kamis'], '14:00', '17:00']],
-            ]],
-            ['Urologi', 'Sp.U', 'droplets', 'Saluran kemih dan ginjal: batu saluran kemih, prostat, dan infeksi saluran kemih.', [
-                ['dr. Oscar Wibowo, Sp.U', 'L', [['rabu', 'jumat'], '09:00', '12:00']],
-            ]],
-        ];
-
-        $sip = 1;
-        foreach ($specialists as [$name, $title, $icon, $description, $doctors]) {
-            $specialist = Specialist::create(['name' => $name, 'title_code' => $title, 'icon' => $icon, 'description' => $description]);
-            foreach ($doctors as [$doctorName, $gender, [$days, $start, $end]]) {
-                $doctor = $specialist->doctors()->create([
-                    'name' => $doctorName,
-                    'gender' => $gender,
-                    'sip_number' => sprintf('SIP-CONTOH-%03d', $sip++),
-                    'bio' => "Melayani konsultasi di poli {$name}. Profil ini adalah data contoh; ganti dengan profil dokter yang sebenarnya di panel admin.",
-                ]);
-                foreach ($days as $day) {
-                    $doctor->schedules()->create(['day' => $day, 'start_time' => $start, 'end_time' => $end, 'slot_minutes' => 30, 'quota' => 8]);
-                }
-            }
+        foreach ([
+            ['Anak', 'Sp.A', 'baby', 'Kesehatan bayi, anak, dan remaja: tumbuh kembang, imunisasi, demam, batuk, dan alergi.'],
+            ['Kandungan', 'Sp.OG', 'venus', 'Kehamilan, persalinan, KB, dan kesehatan reproduksi perempuan.'],
+            ['Penyakit Dalam', 'Sp.PD', 'stethoscope', 'Penyakit organ dalam pada orang dewasa, seperti diabetes, hipertensi, dan gangguan lambung.'],
+            ['Jantung', 'Sp.JP', 'heart-pulse', 'Pemeriksaan jantung dan pembuluh darah, termasuk EKG dan pemantauan tekanan darah.'],
+            ['Bedah', 'Sp.B', 'bandage', 'Konsultasi dan tindakan bedah umum, seperti hernia, usus buntu, dan benjolan.'],
+            ['Saraf', 'Sp.N', 'brain', 'Gangguan saraf: sakit kepala berulang, vertigo, kesemutan, dan pemulihan setelah stroke.'],
+            ['Ortopedi', 'Sp.OT', 'bone', 'Tulang, sendi, dan otot: patah tulang, nyeri lutut, dan cedera olahraga.'],
+            ['Paru', 'Sp.P', 'wind', 'Kesehatan paru dan pernapasan: asma, TBC, bronkitis, dan batuk lama.'],
+            ['THT', 'Sp.THT-KL', 'ear', 'Telinga, hidung, dan tenggorokan: sinus, amandel, dan gangguan pendengaran.'],
+            ['Mata', 'Sp.M', 'eye', 'Pemeriksaan penglihatan, katarak, dan keluhan mata lainnya.'],
+            ['Kulit & Kelamin', 'Sp.KK', 'hand', 'Kesehatan kulit dan kelamin: jerawat, eksim, infeksi, dan alergi kulit.'],
+            ['Urologi', 'Sp.U', 'droplets', 'Saluran kemih dan ginjal: batu saluran kemih, prostat, dan infeksi saluran kemih.'],
+            ['Gigi', 'Sp.KG', 'smile', 'Perawatan gigi: tambal, perawatan saluran akar, dan pemeriksaan gigi.'],
+            ['Bedah Mulut', 'Sp.BM', 'smile', 'Tindakan bedah di rongga mulut, seperti operasi gigi bungsu dan kista rahang.'],
+            ['Bedah Anak', 'Sp.BA', 'baby', 'Konsultasi dan tindakan bedah untuk bayi dan anak.'],
+            ['Bedah Toraks & Kardiovaskular', 'Sp.BTKV', 'heart-pulse', 'Konsultasi dan tindakan bedah untuk rongga dada, jantung, dan pembuluh darah.'],
+            ['Rehabilitasi Medik', 'Sp.KFR', 'activity', 'Terapi untuk memulihkan gerak dan fungsi tubuh setelah cedera, operasi, atau stroke.'],
+        ] as [$name, $title, $icon, $description]) {
+            Specialist::create(['name' => $name, 'title_code' => $title, 'icon' => $icon, 'description' => $description]);
         }
+        $specialists = Specialist::pluck('id', 'name');
 
-        Doctor::where('name', 'like', '%Lukman%')->first()->leaves()->create([
-            'start_date' => today()->addDays(7), 'end_date' => today()->addDays(10), 'reason' => 'Seminar',
-        ]);
+        $file = fopen(database_path('data/jadwal-dokter.csv'), 'r');
+        fgetcsv($file, escape: ''); // judul kolom
+        while ([, $name, $specialist, $day, $start, $end, $photo] = fgetcsv($file, escape: '')) {
+            // Nomor SIP dan jenis kelamin tidak ada di data sumber; dilengkapi admin lewat menu Dokter.
+            $doctor = Doctor::firstOrCreate(['name' => $name], [
+                'specialist_id' => $specialists[$specialist], 'photo' => $photo ?: null, 'sip_number' => '-',
+            ]);
+            // Data sumber hanya berisi jam praktik, jadi slot 15 menit dan kuotanya adalah asumsi.
+            $minutes = (strtotime($end) - strtotime($start)) / 60;
+            $doctor->schedules()->create(['day' => $day, 'start_time' => $start, 'end_time' => $end, 'slot_minutes' => 15, 'quota' => intdiv((int) $minutes, 15)]);
+        }
+        fclose($file);
     }
 
     private function services(): void
     {
         // Foto ilustrasi dari Unsplash, lihat public/img/foto/SUMBER.md
-        $photos = ['Anak' => 'bayi', 'Kandungan' => 'bayi', 'Bedah' => 'bedah', 'Saraf' => 'saraf', 'Gigi' => 'gigi', 'Ortopedi' => 'radiologi', 'Penyakit Dalam' => 'dokter', 'Jantung' => 'stetoskop'];
+        $photos = ['Anak' => 'bayi', 'Kandungan' => 'bayi', 'Bedah' => 'bedah', 'Bedah Anak' => 'bedah', 'Bedah Toraks & Kardiovaskular' => 'ruang-operasi', 'Bedah Mulut' => 'gigi', 'Rehabilitasi Medik' => 'pendampingan', 'Saraf' => 'saraf', 'Gigi' => 'gigi', 'Ortopedi' => 'radiologi', 'Penyakit Dalam' => 'dokter', 'Jantung' => 'stetoskop'];
         foreach (Specialist::all() as $s) {
             $s->services()->create(['name' => "Poli {$s->name}", 'category' => 'poliklinik', 'image' => 'img/foto/'.($photos[$s->name] ?? 'konsultasi').'.jpg', 'description' => $s->description]);
         }
@@ -138,7 +113,7 @@ class DatabaseSeeder extends Seeder
             ['Laboratorium', 'penunjang', 150000, 'Pemeriksaan darah, urine, dan lainnya. Pesan jadwal pengambilan sampel di sini. Hasil diambil di loket laboratorium dan dibahas bersama dokter Anda.', 'laboratorium'],
             ['Radiologi', 'penunjang', 250000, 'Rontgen dan USG dengan surat pengantar dokter. Hasil dan bacaan dokter radiologi diambil di loket radiologi.', 'radiologi'],
             ['Telekonsultasi', 'penunjang', null, 'Konsultasi jarak jauh untuk kontrol atau membahas hasil pemeriksaan. Hubungi call center untuk mengatur waktunya dengan dokter.', 'telekonsultasi'],
-            ['Hemodialisa', 'penunjang', null, 'Cuci darah untuk pasien gagal ginjal sesuai rujukan dan jadwal dokter. Hubungi call center untuk mengatur jadwal.', 'infus'],
+            ['Hemodialisa', 'penunjang', null, 'Cuci darah untuk pasien gagal ginjal sesuai rujukan dan jadwal dokter. Jadwal dokter: Sabtu, 15.00–20.00. Hubungi call center untuk mengatur jadwal.', 'infus'],
             ['Rehabilitasi Medik', 'penunjang', null, 'Latihan dan terapi untuk memulihkan gerak setelah cedera, operasi, atau stroke.', 'pendampingan'],
             ['MCU Dasar', 'mcu', 450000, 'Pemeriksaan fisik, darah lengkap, urine lengkap, gula darah puasa, dan konsultasi dokter umum.', 'sampel-darah'],
             ['MCU Keluarga', 'mcu', 850000, 'Isi paket MCU Dasar ditambah profil lemak, fungsi hati, fungsi ginjal, dan rontgen dada.', 'konsultasi'],
@@ -242,9 +217,9 @@ class DatabaseSeeder extends Seeder
         $orders->create($patients[1], Service::where('name', 'Laboratorium')->first(), ['scheduled_date' => today(), 'quantity' => 1]);
 
         foreach ([
-            [0, 5, 1, 'Testimoni contoh: pendaftaran lewat website cepat, dan dokternya sabar menjelaskan kondisi anak saya.'],
+            [0, 5, null, 'Testimoni contoh: pendaftaran lewat website cepat dan petunjuknya jelas.'],
             [1, 5, null, 'Testimoni contoh: nomor antrean langsung keluar, jadi tidak perlu datang pagi-pagi.'],
-            [2, 4, 5, 'Testimoni contoh: ruang tunggu nyaman. Waktu tunggu sedikit lebih lama dari jadwal.'],
+            [2, 4, null, 'Testimoni contoh: ruang tunggu nyaman. Waktu tunggu sedikit lebih lama dari jadwal.'],
         ] as $i => [$p, $rating, $doctorId, $content]) {
             Testimonial::create(['patient_id' => $patients[$p]->id, 'doctor_id' => $doctorId, 'rating' => $rating, 'content' => $content, 'created_at' => now()->subDays($i)]);
         }

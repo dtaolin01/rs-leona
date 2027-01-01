@@ -106,7 +106,7 @@ class LeonaAiService
 
     private function doctorCards(Specialist $specialist): array
     {
-        return $specialist->doctors()->active()->with('schedules')->take(3)->get()
+        return $specialist->doctors()->active()->with('schedules')->take(6)->get()
             ->map(fn (Doctor $d) => ['id' => $d->id, 'name' => $d->name, 'schedule' => $d->scheduleSummary()])->all();
     }
 

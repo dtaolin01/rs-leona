@@ -9,7 +9,7 @@
   <div class="stack">
     <div><h1>{{ $doctor->name }}</h1><p style="margin-top:8px"><a href="{{ route('spesialis.show', $doctor->specialist) }}">Spesialis {{ $doctor->specialist->name }}</a>@if ($rating), nilai pasien {{ number_format($rating, 1, ',') }} dari 5 @endif</p></div>
     @if ($doctor->bio)<p class="prose">{{ $doctor->bio }}</p>@endif
-    <p class="small muted">Nomor SIP: {{ $doctor->sip_number }}</p>
+    @if ($doctor->sip_number !== '-')<p class="small muted">Nomor SIP: {{ $doctor->sip_number }}</p>@endif
     <h2 style="font-size:1.3rem;margin-top:14px">{{ __('Jadwal praktik') }}</h2>
     <table class="table"><thead><tr><th>{{ __('Hari') }}</th><th>{{ __('Jam') }}</th><th>{{ __('Kuota') }}</th></tr></thead><tbody>
       @forelse ($schedules as $s)<tr><td><b>{{ __(ucfirst($s->day)) }}</b></td><td>{{ $s->hours() }}</td><td>{{ $s->quota }} pasien</td></tr>@empty<tr><td colspan="3">{{ __('Jadwal belum tersedia.') }}</td></tr>@endforelse

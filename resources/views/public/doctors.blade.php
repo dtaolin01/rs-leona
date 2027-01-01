@@ -3,7 +3,7 @@
 @section('content')
 <div class="wrap page">
 @include('partials.flash')
-<div class="page-head"><h1>{{ __('Dokter & jadwal praktik') }}</h1></div>
+<div class="page-head"><h1>{{ __('Dokter & jadwal praktik') }}</h1><p><a href="{{ route('jadwal') }}">{{ __('Lihat jadwal mingguan semua dokter') }}</a></p></div>
 <form class="finder" style="margin:0 0 32px" action="{{ route('dokter') }}">
   <x-field name="poli" :label="__('Spesialis / poli')" :options="$specialists->pluck('name', 'id')" :placeholder="__('Semua poli')" :value="$filter['poli'] ?? ''" />
   <x-field name="nama" :label="__('Nama dokter')" :placeholder="__('Ketik nama dokter')" :value="$filter['nama'] ?? ''" />

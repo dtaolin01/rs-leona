@@ -48,7 +48,7 @@
       <li><a href="{{ route('layanan') }}">{{ __('Poliklinik & penunjang') }}</a></li>
       <li><a href="{{ route('layanan') }}#mcu">Medical check-up</a></li>
       <li><a href="{{ route('kamar') }}">{{ __('Kamar rawat inap') }}</a></li>
-      <li><a href="{{ route('dokter') }}">{{ __('Jadwal dokter') }}</a></li>
+      <li><a href="{{ route('jadwal') }}">{{ __('Jadwal dokter') }}</a></li>
     </ul></div>
     <div><b>{{ __('Pasien') }}</b><ul>
       <li><a href="{{ route('janji') }}">{{ __('Buat Janji') }}</a></li>
@@ -62,7 +62,7 @@
       <li><a href="{{ route('admin.login') }}">{{ __('Masuk sebagai admin') }}</a></li>
     </ul></div>
   </div>
-  <div class="wrap foot-note">Proyek ALP Web Development, Universitas Ciputra, oleh Darren Taolin dan Beneedrick Lingadi. Bukan situs resmi RS Leona. Dokter, jadwal, harga, jam besuk, dan testimoni adalah data contoh. Foto ilustrasi dari Unsplash.</div>
+  <div class="wrap foot-note">Proyek ALP Web Development, Universitas Ciputra, oleh Darren Taolin dan Beneedrick Lingadi. Bukan situs resmi RS Leona. Harga, kuota, jam besuk, dan testimoni adalah data contoh. Foto ilustrasi dari Unsplash.</div>
 </footer>
 @include('partials.leona')
 </body>

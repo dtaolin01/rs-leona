@@ -34,7 +34,7 @@ class DoctorController extends CrudController
             'name' => $this->field('Nama lengkap dengan gelar', 'text', ['required', 'max:150']),
             'specialist_id' => $this->field('Spesialis', 'select', ['required', 'exists:specialists,id'], ['options' => Specialist::orderBy('name')->pluck('name', 'id')->all()]),
             'sip_number' => $this->field('Nomor SIP', 'text', ['required', 'max:50']),
-            'gender' => $this->field('Jenis kelamin', 'select', ['required', 'in:L,P'], ['options' => ['L' => 'Laki-laki', 'P' => 'Perempuan']]),
+            'gender' => $this->field('Jenis kelamin', 'select', ['nullable', 'in:L,P'], ['options' => ['L' => 'Laki-laki', 'P' => 'Perempuan']]),
             'photo' => $this->imageField('Foto'),
             'bio' => $this->field('Profil singkat', 'textarea', ['nullable', 'max:2000']),
             'is_active' => $this->activeField('Masih praktik'),
@@ -45,7 +45,7 @@ class DoctorController extends CrudController
     {
         return parent::details($record) + [
             'Nomor SIP' => $record->sip_number,
-            'Jenis kelamin' => $record->gender === 'L' ? 'Laki-laki' : 'Perempuan',
+            'Jenis kelamin' => ['L' => 'Laki-laki', 'P' => 'Perempuan'][$record->gender] ?? 'Belum diisi',
             'Profil' => $record->bio,
         ];
     }

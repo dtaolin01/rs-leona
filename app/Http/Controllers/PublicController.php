@@ -70,6 +70,16 @@ class PublicController extends Controller
         return view('public.doctors', ['doctors' => $doctors, 'specialists' => Specialist::orderBy('id')->get(), 'filter' => $filter]);
     }
 
+    /** Tabel jadwal semua dokter, Senin sampai Sabtu (Minggu muncul bila ada yang praktik). */
+    public function timetable()
+    {
+        $specialists = Specialist::with(['doctors' => fn ($q) => $q->active()->orderBy('name'), 'doctors.schedules'])
+            ->whereHas('doctors', fn ($q) => $q->active())->orderBy('id')->get();
+        $sunday = $specialists->pluck('doctors')->flatten()->pluck('schedules')->flatten()->where('is_active', true)->contains('day', 'minggu');
+
+        return view('public.timetable', ['specialists' => $specialists, 'days' => array_slice(DoctorSchedule::DAYS, 0, $sunday ? 7 : 6)]);
+    }
+
     public function doctor(Doctor $doctor)
     {
         abort_unless($doctor->is_active, 404);
@@ -77,7 +87,7 @@ class PublicController extends Controller
 
         return view('public.doctor', [
             'doctor' => $doctor,
-            'schedules' => $doctor->schedules->where('is_active', true)->sortBy(fn ($s) => array_search($s->day, DoctorSchedule::DAYS)),
+            'schedules' => $doctor->schedules->where('is_active', true)->sortBy(fn ($s) => array_search($s->day, DoctorSchedule::DAYS).$s->start_time),
             'leaves' => $doctor->leaves->filter(fn ($l) => $l->end_date->gte(today()))->sortBy('start_date'),
             'testimonials' => $doctor->testimonials()->with('patient')->latest('created_at')->take(6)->get(),
             'rating' => $doctor->testimonials()->avg('rating'),

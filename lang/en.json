@@ -335,5 +335,19 @@
     "Poli Mata": "Eye clinic",
     "Poli Kulit": "Skin clinic",
     "Poli Paru": "Lung clinic",
-    "Poli Urologi": "Urology clinic"
+    "Poli Urologi": "Urology clinic",
+    "THT": "Ear, nose & throat",
+    "Kulit & Kelamin": "Skin & venereology",
+    "Bedah Mulut": "Oral surgery",
+    "Bedah Anak": "Paediatric surgery",
+    "Bedah Toraks & Kardiovaskular": "Thoracic & cardiovascular surgery",
+    "Poli THT": "Ear, nose & throat clinic",
+    "Poli Kulit & Kelamin": "Skin & venereology clinic",
+    "Poli Bedah Mulut": "Oral surgery clinic",
+    "Poli Bedah Anak": "Paediatric surgery clinic",
+    "Poli Bedah Toraks & Kardiovaskular": "Thoracic & cardiovascular surgery clinic",
+    "Poli Rehabilitasi Medik": "Medical rehabilitation clinic",
+    "Lihat jadwal mingguan semua dokter": "See the weekly schedule for all doctors",
+    "Jadwal mingguan dokter": "Weekly doctor schedule",
+    "Jam praktik bisa berubah saat dokter cuti. Tanggal kosong terlihat saat Anda membuat janji.": "Hours may change when a doctor is on leave. Open dates are shown when you book."
 }

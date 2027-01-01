@@ -28,7 +28,7 @@
   @php $svc = $facilities->keyBy('name'); $tele = $svc['Telekonsultasi'] ?? null; @endphp
   <nav class="quick" aria-label="Akses cepat">
     <a href="{{ route('janji') }}"><x-icon name="calendar-check" />{{ __('Janji Temu Online') }}</a>
-    <a href="{{ route('dokter') }}"><x-icon name="calendar-days" />{{ __('Jadwal Dokter') }}</a>
+    <a href="{{ route('jadwal') }}"><x-icon name="calendar-days" />{{ __('Jadwal Dokter') }}</a>
     <a href="{{ isset($svc['Laboratorium']) ? route('layanan.show', $svc['Laboratorium']) : route('layanan') }}"><x-icon name="flask-conical" />{{ __('Lab & Radiologi') }}</a>
     <a href="{{ $tele ? route('layanan.show', $tele) : route('layanan') }}"><x-icon name="video" />{{ __('Telekonsultasi') }}</a>
     <a href="{{ route('kontak') }}#penjamin"><x-icon name="shield-check" />{{ __('BPJS & Asuransi') }}</a>
@@ -82,7 +82,7 @@
       <select class="input" id="h-doc" name="doctor" required>
         <option value="">{{ __('Pilih dokter') }}</option>
         @foreach ($specialists as $s)<optgroup label="Poli {{ $s->name }}">
-          @foreach ($doctors->where('specialist_id', $s->id) as $d)<option value="{{ $d->id }}">{{ $d->name }}, {{ $d->scheduleSummary() }}</option>@endforeach
+          @foreach ($doctors->where('specialist_id', $s->id) as $d)<option value="{{ $d->id }}">{{ $d->name }}</option>@endforeach
         </optgroup>@endforeach
       </select></div>
     <button class="btn">{{ __('Lihat tanggal kosong') }}</button>

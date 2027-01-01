@@ -181,7 +181,7 @@ class RsLeonaTest extends TestCase
     {
         $this->postJson('/leona/chat', ['message' => 'Apakah bisa pakai BPJS?'])->assertJsonPath('text', fn ($t) => str_contains($t, 'rujukan'));
         $this->postJson('/leona/chat', ['message' => 'ayah saya pingsan'])->assertJsonPath('text', fn ($t) => str_contains($t, 'IGD') && str_contains($t, '119'));
-        $this->postJson('/leona/chat', ['message' => 'anak saya demam'])->assertJsonCount(2, 'doctors');
+        $this->postJson('/leona/chat', ['message' => 'anak saya demam'])->assertJsonCount(4, 'doctors');
         $this->postJson('/leona/chat', ['message' => 'Pilih', 'doctor_id' => 1])->assertJsonPath('booking.poli', 'Anak');
         $this->postJson('/leona/chat', ['message' => 'xyzzy'])->assertOk();
         $this->assertSame(5, AiChatLog::count());
@@ -225,6 +225,17 @@ class RsLeonaTest extends TestCase
         $slots = fn ($d) => $booking->slots($doctor->fresh(['schedules', 'leaves']), $d);
         $this->assertTrue($slots($old['date'])->firstWhere('time', $old['time'])['available']);
         $this->assertFalse($slots($date)->firstWhere('time', $time)['available']);
+    }
+
+    public function test_jadwal_sesuai_data_rs(): void
+    {
+        $this->assertSame(31, Doctor::count());
+        $this->assertSame(138, \App\Models\DoctorSchedule::count());
+        $this->assertSame(21, Doctor::whereNotNull('photo')->get()->filter(fn ($d) => is_file(public_path($d->photo)))->count());
+        $this->get('/jadwal')->assertOk()->assertSee('07.30–09.00')->assertSee('Poli THT');
+        foreach (Doctor::all() as $doctor) {
+            $this->get("/dokter/{$doctor->id}")->assertOk();
+        }
     }
 
     public function test_laporan_dan_csv(): void

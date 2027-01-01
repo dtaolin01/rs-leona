@@ -83,7 +83,7 @@ Jangan simpan data pasien asli selama masih prototype. Sebelum dipakai sungguhan
 
 ## Data asli dan data contoh
 
-Alamat, telepon, jenis layanan, jumlah tempat tidur, dan sejarah RS berasal dari sumber publik (tercantum di halaman Tentang). Dokter, jadwal, harga, jam besuk, rekanan, dan testimoni adalah contoh. Foto ilustrasi dari Unsplash, sumbernya di `public/img/foto/SUMBER.md`. Foto gedung RS bisa diunggah di Admin > Pengaturan RS.
+Alamat, telepon, jenis layanan, jumlah tempat tidur, dan sejarah RS berasal dari sumber publik (tercantum di halaman Tentang). Poli, dokter, foto, dan jam praktik berasal dari data RS (`database/data/jadwal-dokter.csv`). Lama slot (15 menit), kuota, harga, jam besuk, rekanan, dan testimoni adalah contoh. Foto ilustrasi dari Unsplash, sumbernya di `public/img/foto/SUMBER.md`. Foto gedung RS bisa diunggah di Admin > Pengaturan RS.
 
 Sudah memasang versi sebelumnya? Salin `.env` lama, ubah `APP_TIMEZONE=Asia/Makassar` dan `APP_TIMEZONE_LABEL=WITA`, lalu jalankan `php artisan migrate:fresh --seed` (menghapus semua data lama).
 

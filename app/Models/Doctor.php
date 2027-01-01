@@ -52,6 +52,14 @@ class Doctor extends Model
             ->implode('; ') ?: 'Jadwal belum tersedia';
     }
 
+    /** Huruf awal nama untuk dokter yang belum punya foto. */
+    public function initials(): string
+    {
+        $name = preg_replace('/^(drg?|Rr|I)\.?\s+|^Rr\.\s+/', '', preg_replace('/^drg?\.\s*/', '', explode(',', $this->name)[0]));
+
+        return collect(explode(' ', $name))->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('');
+    }
+
     public function isOnLeave(string $date): bool
     {
         return $this->leaves->contains(fn ($l) => $l->start_date->toDateString() <= $date && $l->end_date->toDateString() >= $date);

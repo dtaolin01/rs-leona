@@ -32,6 +32,12 @@ return [
 
     // Keluhan umum => nama spesialis di tabel specialists.
     'symptoms' => [
+        // Yang lebih khusus ditaruh lebih dulu.
+        'Bedah Anak' => ['bedah anak', 'operasi anak'],
+        'Bedah Mulut' => ['bedah mulut', 'gigi bungsu', 'geraham bungsu'],
+        'Bedah Toraks & Kardiovaskular' => ['toraks', 'btkv', 'bedah jantung', 'varises'],
+        'Rehabilitasi Medik' => ['rehabilitasi', 'rehab medik', 'fisioterapi', 'terapi gerak'],
+        'THT' => ['tht', 'telinga', 'hidung', 'tenggorokan', 'sinus', 'amandel'],
         'Anak' => ['anak', 'bayi', 'balita', 'imunisasi', 'pediatri'],
         'Kandungan' => ['hamil', 'kehamilan', 'kandungan', 'kebidanan', 'haid', 'menstruasi', 'usg', 'persalinan', 'melahirkan'],
         'Jantung' => ['jantung', 'berdebar', 'kardiologi'],
@@ -41,7 +47,7 @@ return [
         'Urologi' => ['urologi', 'prostat', 'kencing', 'buang air kecil', 'saluran kemih', 'batu ginjal'],
         'Gigi' => ['gigi', 'gusi', 'mulut', 'karang gigi', 'behel'],
         'Mata' => ['mata', 'katarak', 'rabun', 'minus'],
-        'Kulit' => ['kulit', 'jerawat', 'gatal', 'eksim', 'ruam'],
+        'Kulit & Kelamin' => ['kulit', 'kelamin', 'jerawat', 'gatal', 'eksim', 'ruam'],
         'Bedah' => ['bedah', 'operasi', 'hernia', 'benjolan', 'usus buntu'],
         'Penyakit Dalam' => ['penyakit dalam', 'internis', 'demam', 'diabetes', 'maag', 'lambung', 'darah tinggi', 'hipertensi', 'kolesterol', 'batuk'],
     ],

@@ -16,6 +16,7 @@ Route::controller(PublicController::class)->group(function () {
     Route::get('/spesialis', 'specialists')->name('spesialis');
     Route::get('/spesialis/{specialist}', 'specialist')->name('spesialis.show')->whereNumber('specialist');
     Route::get('/dokter', 'doctors')->name('dokter');
+    Route::get('/jadwal', 'timetable')->name('jadwal');
     Route::get('/dokter/{doctor}', 'doctor')->name('dokter.show')->whereNumber('doctor');
     Route::get('/dokter/{doctor}/tanggal', 'dates')->name('dokter.dates')->whereNumber('doctor');
     Route::get('/dokter/{doctor}/slot', 'slots')->name('dokter.slots')->whereNumber('doctor');

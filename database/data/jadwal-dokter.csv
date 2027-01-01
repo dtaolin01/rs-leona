@@ -1,0 +1,139 @@
+kode,dokter,spesialis,hari,mulai,selesai,foto
+D0000001,"dr. Taolin Fransiskus, Sp.A",Anak,rabu,10:00,12:00,img/dokter/taolin-fransiskus.jpg
+D0000001,"dr. Taolin Fransiskus, Sp.A",Anak,senin,10:00,12:00,img/dokter/taolin-fransiskus.jpg
+D0000001,"dr. Taolin Fransiskus, Sp.A",Anak,sabtu,10:00,12:00,img/dokter/taolin-fransiskus.jpg
+D0000002,"dr. Samuel Willem Nalley, Sp.A",Anak,selasa,10:00,12:00,img/dokter/samuel-willem-nalley.jpg
+D0000002,"dr. Samuel Willem Nalley, Sp.A",Anak,jumat,10:30,12:00,img/dokter/samuel-willem-nalley.jpg
+D0000002,"dr. Samuel Willem Nalley, Sp.A",Anak,kamis,10:00,12:00,img/dokter/samuel-willem-nalley.jpg
+D0000003,"dr. Regina Maya Manubulu, Sp.A, M.Kes",Anak,jumat,15:00,17:00,img/dokter/regina-maya-manubulu.jpg
+D0000003,"dr. Regina Maya Manubulu, Sp.A, M.Kes",Anak,selasa,15:00,17:00,img/dokter/regina-maya-manubulu.jpg
+D0000018,"dr. Jansen Loudwik Lalandos, Sp.OG",Kandungan,rabu,15:00,18:00,img/dokter/jansen-loudwik-lalandos.jpg
+D0000018,"dr. Jansen Loudwik Lalandos, Sp.OG",Kandungan,sabtu,15:00,18:00,img/dokter/jansen-loudwik-lalandos.jpg
+D0000018,"dr. Jansen Loudwik Lalandos, Sp.OG",Kandungan,senin,15:00,18:00,img/dokter/jansen-loudwik-lalandos.jpg
+D0000018,"dr. Jansen Loudwik Lalandos, Sp.OG",Kandungan,jumat,15:00,18:00,img/dokter/jansen-loudwik-lalandos.jpg
+D0000019,"dr. Indrawan, Sp.OG",Kandungan,selasa,09:30,12:00,img/dokter/indrawan.jpg
+D0000019,"dr. Indrawan, Sp.OG",Kandungan,jumat,09:30,12:00,img/dokter/indrawan.jpg
+D0000019,"dr. Indrawan, Sp.OG",Kandungan,senin,09:30,12:00,img/dokter/indrawan.jpg
+D0000019,"dr. Indrawan, Sp.OG",Kandungan,rabu,09:30,12:00,img/dokter/indrawan.jpg
+D0000019,"dr. Indrawan, Sp.OG",Kandungan,sabtu,09:30,12:00,img/dokter/indrawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,senin,14:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,rabu,14:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,jumat,14:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,selasa,14:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,kamis,14:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000020,"dr. Juniwati Gunawan, Sp.OG",Kandungan,sabtu,13:05,16:00,img/dokter/juniwati-gunawan.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,selasa,09:00,15:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,kamis,09:00,15:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,sabtu,09:00,13:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,senin,09:00,15:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,rabu,09:00,15:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000021,"dr. Stefania Novinda Ratu Taga, Sp.PD",Penyakit Dalam,jumat,08:00,13:00,img/dokter/stefania-novinda-ratu-taga.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,sabtu,13:00,16:00,img/dokter/jeris.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,senin,17:00,19:00,img/dokter/jeris.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,rabu,17:00,19:00,img/dokter/jeris.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,jumat,13:00,16:00,img/dokter/jeris.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,selasa,14:00,16:00,img/dokter/jeris.jpg
+D0000031,"dr. Jeris, Sp.KFR",Rehabilitasi Medik,kamis,13:00,16:00,img/dokter/jeris.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,sabtu,10:00,12:00,img/dokter/stefanus-nangoi.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,senin,17:00,18:00,img/dokter/stefanus-nangoi.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,rabu,16:00,18:00,img/dokter/stefanus-nangoi.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,jumat,16:00,18:00,img/dokter/stefanus-nangoi.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,selasa,16:00,18:00,img/dokter/stefanus-nangoi.jpg
+D0000034,"dr. Stefanus Nangoi, Sp.B",Bedah,kamis,16:00,18:00,img/dokter/stefanus-nangoi.jpg
+D0000045,"dr. Amrul Marpaung, Sp.B",Bedah,rabu,14:30,16:00,img/dokter/amrul-marpaung.jpg
+D0000045,"dr. Amrul Marpaung, Sp.B",Bedah,senin,14:30,16:30,img/dokter/amrul-marpaung.jpg
+D0000045,"dr. Amrul Marpaung, Sp.B",Bedah,jumat,14:30,16:00,img/dokter/amrul-marpaung.jpg
+D0000046,"dr. Imelda Ora Adja, Sp.S",Saraf,senin,17:30,20:00,
+D0000046,"dr. Imelda Ora Adja, Sp.S",Saraf,rabu,17:30,20:00,
+D0000046,"dr. Imelda Ora Adja, Sp.S",Saraf,jumat,13:00,16:00,
+D0000046,"dr. Imelda Ora Adja, Sp.S",Saraf,selasa,17:30,20:00,
+D0000046,"dr. Imelda Ora Adja, Sp.S",Saraf,kamis,17:30,20:00,
+D0000055,"dr. Irene Lokananta, Sp.BA",Bedah Anak,rabu,13:00,15:00,img/dokter/irene-lokananta.jpg
+D0000055,"dr. Irene Lokananta, Sp.BA",Bedah Anak,senin,13:00,15:00,img/dokter/irene-lokananta.jpg
+D0000055,"dr. Irene Lokananta, Sp.BA",Bedah Anak,jumat,14:30,16:00,img/dokter/irene-lokananta.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,senin,18:00,20:00,img/dokter/komang-dian-lestari.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,rabu,16:35,18:00,img/dokter/komang-dian-lestari.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,jumat,17:00,19:00,img/dokter/komang-dian-lestari.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,selasa,16:35,18:00,img/dokter/komang-dian-lestari.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,kamis,16:35,18:00,img/dokter/komang-dian-lestari.jpg
+D0000061,"dr. Komang Dian Lestari, Sp.M",Mata,sabtu,17:00,19:00,img/dokter/komang-dian-lestari.jpg
+D0000062,"dr. Arley Sadra Telussa, Sp.U",Urologi,rabu,15:00,21:00,
+D0000062,"dr. Arley Sadra Telussa, Sp.U",Urologi,selasa,13:00,16:00,
+D0000062,"dr. Arley Sadra Telussa, Sp.U",Urologi,jumat,13:00,16:00,
+D0000062,"dr. Arley Sadra Telussa, Sp.U",Urologi,senin,15:00,18:00,
+D0000073,"dr. Margaretha J Bia, Sp.KK",Kulit & Kelamin,senin,14:00,16:00,
+D0000073,"dr. Margaretha J Bia, Sp.KK",Kulit & Kelamin,kamis,15:30,17:00,
+D0000073,"dr. Margaretha J Bia, Sp.KK",Kulit & Kelamin,selasa,14:00,16:00,
+D0000073,"dr. Margaretha J Bia, Sp.KK",Kulit & Kelamin,jumat,14:00,16:00,
+D0000074,"drg. Indah Wulansari, Sp.BM",Bedah Mulut,selasa,16:00,18:00,
+D0000074,"drg. Indah Wulansari, Sp.BM",Bedah Mulut,sabtu,11:00,15:00,
+D0000074,"drg. Indah Wulansari, Sp.BM",Bedah Mulut,kamis,16:00,18:00,
+D0000077,"dr. Paul Steven, Sp.OT",Ortopedi,selasa,17:00,19:00,img/dokter/paul-steven.jpg
+D0000077,"dr. Paul Steven, Sp.OT",Ortopedi,kamis,17:00,19:00,img/dokter/paul-steven.jpg
+D0000077,"dr. Paul Steven, Sp.OT",Ortopedi,senin,17:00,19:00,img/dokter/paul-steven.jpg
+D0000077,"dr. Paul Steven, Sp.OT",Ortopedi,rabu,17:00,18:00,img/dokter/paul-steven.jpg
+D0000077,"dr. Paul Steven, Sp.OT",Ortopedi,jumat,15:00,17:00,img/dokter/paul-steven.jpg
+D0000084,"dr. Nita Cory An Waruwu, Sp.P",Paru,senin,13:30,15:30,img/dokter/nita-cory-an-waruwu.jpg
+D0000084,"dr. Nita Cory An Waruwu, Sp.P",Paru,rabu,13:30,15:30,img/dokter/nita-cory-an-waruwu.jpg
+D0000084,"dr. Nita Cory An Waruwu, Sp.P",Paru,sabtu,09:00,11:00,img/dokter/nita-cory-an-waruwu.jpg
+D0000084,"dr. Nita Cory An Waruwu, Sp.P",Paru,selasa,13:30,15:30,img/dokter/nita-cory-an-waruwu.jpg
+D0000084,"dr. Nita Cory An Waruwu, Sp.P",Paru,kamis,13:30,15:30,img/dokter/nita-cory-an-waruwu.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,senin,09:00,12:30,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,rabu,09:00,12:30,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,jumat,14:00,16:00,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,selasa,09:00,12:30,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,kamis,14:00,16:00,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000090,"dr. Yuliana Sherly Manupadaka, Sp.PD",Penyakit Dalam,sabtu,09:00,12:30,img/dokter/yuliana-sherly-manupadaka.jpg
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,senin,18:00,19:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,selasa,15:00,17:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,rabu,18:00,19:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,kamis,15:00,17:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,jumat,18:00,19:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,sabtu,18:00,19:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,senin,07:30,09:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,selasa,07:30,09:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,rabu,07:30,09:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,kamis,07:30,09:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,jumat,07:30,09:00,
+D0000094,"dr. Victor Leo, Sp.OG",Kandungan,sabtu,07:30,09:00,
+D0000097,"dr. Vininsia Merry Laura, Sp.A",Anak,rabu,15:00,17:00,img/dokter/vininsia-merry-laura.jpg
+D0000097,"dr. Vininsia Merry Laura, Sp.A",Anak,senin,15:00,17:00,img/dokter/vininsia-merry-laura.jpg
+D0000097,"dr. Vininsia Merry Laura, Sp.A",Anak,kamis,15:00,17:00,img/dokter/vininsia-merry-laura.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,selasa,14:00,17:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,kamis,14:00,17:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,sabtu,09:00,12:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,senin,14:00,17:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,rabu,14:00,17:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000102,"dr. I Gusti Ngurah Agung Darma Putra, Sp.THT-KL",THT,jumat,14:00,17:00,img/dokter/i-gusti-ngurah-agung-darma-putra.jpg
+D0000110,"dr. Hendry Yoseph Nainggolan, Sp.JP",Jantung,selasa,14:00,18:00,img/dokter/hendry-yoseph-nainggolan.jpg
+D0000110,"dr. Hendry Yoseph Nainggolan, Sp.JP",Jantung,kamis,14:00,18:00,img/dokter/hendry-yoseph-nainggolan.jpg
+D0000110,"dr. Hendry Yoseph Nainggolan, Sp.JP",Jantung,senin,14:00,18:00,img/dokter/hendry-yoseph-nainggolan.jpg
+D0000110,"dr. Hendry Yoseph Nainggolan, Sp.JP",Jantung,rabu,14:00,18:00,img/dokter/hendry-yoseph-nainggolan.jpg
+D0000110,"dr. Hendry Yoseph Nainggolan, Sp.JP",Jantung,jumat,14:00,18:00,img/dokter/hendry-yoseph-nainggolan.jpg
+D0000111,"dr. Danny Darmawan, Sp.PD",Penyakit Dalam,senin,13:30,16:00,img/dokter/danny-darmawan.jpg
+D0000111,"dr. Danny Darmawan, Sp.PD",Penyakit Dalam,rabu,13:30,16:00,img/dokter/danny-darmawan.jpg
+D0000111,"dr. Danny Darmawan, Sp.PD",Penyakit Dalam,jumat,13:30,16:00,img/dokter/danny-darmawan.jpg
+D0000111,"dr. Danny Darmawan, Sp.PD",Penyakit Dalam,selasa,13:30,16:00,img/dokter/danny-darmawan.jpg
+D0000111,"dr. Danny Darmawan, Sp.PD",Penyakit Dalam,kamis,13:30,16:00,img/dokter/danny-darmawan.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,selasa,13:30,17:00,img/dokter/fitriani-syamsul.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,kamis,13:00,16:00,img/dokter/fitriani-syamsul.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,sabtu,13:00,16:00,img/dokter/fitriani-syamsul.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,senin,14:00,17:00,img/dokter/fitriani-syamsul.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,rabu,13:00,16:00,img/dokter/fitriani-syamsul.jpg
+D0000113,"dr. Fitriani Syamsul, Sp.PD",Penyakit Dalam,jumat,14:00,17:00,img/dokter/fitriani-syamsul.jpg
+D0000114,"dr. David Christian El Gah, Sp.B",Bedah,sabtu,13:00,15:00,img/dokter/david-christian-el-gah.jpg
+D0000122,"drg. Rr. Retno Susanti, Sp.KG",Gigi,jumat,10:00,14:00,
+D0000122,"drg. Rr. Retno Susanti, Sp.KG",Gigi,rabu,10:00,14:00,
+D0000122,"drg. Rr. Retno Susanti, Sp.KG",Gigi,senin,10:00,14:00,
+D0000123,"dr. Astari Arum C Goller, Sp.N",Saraf,sabtu,14:30,16:30,
+D0000123,"dr. Astari Arum C Goller, Sp.N",Saraf,jumat,16:10,18:00,
+D0000124,"dr. Rama Firmanto, Sp.U",Urologi,rabu,16:00,19:00,
+D0000124,"dr. Rama Firmanto, Sp.U",Urologi,sabtu,09:00,12:00,
+D0000124,"dr. Rama Firmanto, Sp.U",Urologi,kamis,16:00,19:00,
+D0000127,"dr. Adiet Wahyu Kristian, Sp.OT",Ortopedi,selasa,08:00,12:00,
+D0000127,"dr. Adiet Wahyu Kristian, Sp.OT",Ortopedi,jumat,12:30,14:30,
+D0000127,"dr. Adiet Wahyu Kristian, Sp.OT",Ortopedi,senin,11:30,14:00,
+D0000127,"dr. Adiet Wahyu Kristian, Sp.OT",Ortopedi,rabu,08:00,12:00,
+D0000127,"dr. Adiet Wahyu Kristian, Sp.OT",Ortopedi,sabtu,08:00,11:00,
+D0000128,"dr. Adhitya Ginting, Sp.BTKV, M.Ked.Klin",Bedah Toraks & Kardiovaskular,kamis,16:00,18:00,
+D0000128,"dr. Adhitya Ginting, Sp.BTKV, M.Ked.Klin",Bedah Toraks & Kardiovaskular,selasa,16:00,18:00,
